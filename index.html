@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Gravity Zone | Futuristic Gaming Lounge &amp; Esports Arena</title>
+    <meta name="description" content="Zero Gravity Zone (@zero.gravityzone) — Next-Gen Gaming Lounge & Esports Arena featuring Console Arena, PC Battle Hub, VR & Sim Zone, and Squad Lounge.">
+
+    <!-- Google Fonts: Orbitron (600, 800, 900), Space Grotesk (400-800) & Inter (300-700) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6.5.1 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        grotesk: ['"Space Grotesk"', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        deep: '#08090D',
+                        charcoal: {
+                            DEFAULT: '#11131B',
+                            card: '#141722',
+                            border: '#1F2436'
+                        },
+                        neon: {
+                            purple: '#A855F7',
+                            violet: '#8B5CF6',
+                            cyan: '#06B6D4',
+                            blue: '#3B82F6',
+                            magenta: '#EC4899',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-glow': 'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.08), transparent 70%)',
+                        'purple-cyan-gradient': 'linear-gradient(135deg, #A855F7 0%, #3B82F6 50%, #06B6D4 100%)',
+                        'neon-border': 'linear-gradient(135deg, rgba(168,85,247,0.5), rgba(6,182,212,0.2), rgba(236,72,153,0.3))',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #08090D;
+            color: #E2E8F0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Cyber Grid Background */
+        .cyber-grid {
+            background-size: 50px 50px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(17, 19, 27, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .glass-card {
+            background: linear-gradient(180deg, rgba(20, 23, 34, 0.85) 0%, rgba(14, 16, 24, 0.95) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.35);
+            transform: translateY(-4px);
+        }
+
+        /* Glowing Text Gradient */
+        .text-glow {
+            text-shadow: 0 0 35px rgba(168, 85, 247, 0.45);
+        }
+
+        .text-cyan-glow {
+            text-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08090D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2436;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B5CF6;
+        }
+
+        /* Subtle Scanline Effect Overlay */
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-deep selection:bg-neon-purple selection:text-white">
+
+    <!-- 1. Top Client Sales Preview Notification Banner -->
+    <div class="bg-gradient-to-r from-neon-purple/20 via-neon-cyan/20 to-neon-purple/20 border-b border-neon-purple/30 text-xs py-2 px-4 text-center text-gray-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-neon-purple/30 text-neon-cyan uppercase tracking-wider">Concept Demo</span>
+            <span>Tailored Interactive Presentation for <strong class="text-white">Zero Gravity Zone</strong> (<span class="font-mono text-neon-cyan">@zero.gravityzone</span>)</span>
+            <span class="text-gray-500">•</span>
+            <span class="text-gray-400 italic">Editable location, hardware specs &amp; game lineup markers embedded below</span>
+        </div>
+    </div>
+
+    <!-- 2. Sticky Header (#main-header) -->
+    <header id="main-header" class="sticky top-0 z-50 transition-all duration-300 bg-deep/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Brand Logo Mark -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-charcoal border border-neon-purple/50 flex items-center justify-center relative overflow-hidden group-hover:border-neon-cyan transition-all duration-300 shadow-[0_0_15px_rgba(168,85,247,0.3)]">
+                        <span class="font-orbitron font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-neon-purple to-neon-cyan text-lg">ZG</span>
+                        <div class="absolute inset-0 bg-neon-purple/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-orbitron font-black text-lg sm:text-xl tracking-wider text-white">ZERO GRAVITY</span>
+                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-neon-cyan animate-ping"></span>
+                        </div>
+                        <span class="block text-[10px] tracking-[0.25em] font-grotesk uppercase text-gray-400 group-hover:text-neon-purple transition-colors">GAMING ZONE</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8 font-grotesk text-sm font-medium tracking-wide">
+                    <a href="#hero" class="text-gray-300 hover:text-white transition-colors duration-200">Home</a>
+                    <a href="#experience" class="text-gray-300 hover:text-white transition-colors duration-200">The Experience</a>
+                    <a href="#categories" class="text-gray-300 hover:text-white transition-colors duration-200">Gaming Zones</a>
+                    <a href="#highlights" class="text-gray-300 hover:text-white transition-colors duration-200">Why Zero Gravity</a>
+                    <a href="#gallery" class="text-gray-300 hover:text-white transition-colors duration-200">Showcase</a>
+                    <a href="#location" class="text-gray-300 hover:text-white transition-colors duration-200">Location</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="https://www.instagram.com/zero.gravityzone?knvt=ODh4YXdidDdpODFz" target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl font-grotesk text-xs uppercase tracking-widest font-bold text-white bg-gradient-to-r from-neon-violet to-neon-blue hover:from-neon-purple hover:to-neon-cyan shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] transition-all duration-300 transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-instagram text-sm"></i>
+                        <span>DM to Book</span>
+                    </a>
+
+                    <!-- Mobile Menu Trigger -->
+                    <button id="mobile-toggle" aria-label="Toggle Navigation Menu" class="lg:hidden p-2.5 rounded-lg bg-charcoal text-gray-300 hover:text-white hover:bg-charcoal-card border border-white/10 transition-colors">
+                        <i class="fa-solid fa-bars-staggered text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu (#mobile-menu) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal/95 backdrop-blur-2xl border-b border-neon-purple/20 px-6 py-6 transition-all duration-300">
+            <div class="flex flex-col space-y-4 font-grotesk text-base">
+                <a href="#hero" class="mobile-nav-link text-gray-200 hover:text-neon-cyan py-1 flex items-center justify-between">
+                    <span>Home</span><i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+                </a>
+                <a href="#experience" class="mobile-nav-link text-gray-200 hover:text-neon-cyan py-1 flex items-center justify-between">
+                    <span>The Experience</span><i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+                </a>
+                <a href="#categories" class="mobile-nav-link text-gray-200 hover:text-neon-cyan py-1 flex items-center justify-between">
+                    <span>Gaming Zones</span><i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+                </a>
+                <a href="#highlights" class="mobile-nav-link text-gray-200 hover:text-neon-cyan py-1 flex items-center justify-between">
+                    <span>Why Zero Gravity</span><i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+                </a>
+                <a href="#gallery" class="mobile-nav-link text-gray-200 hover:text-neon-cyan py-1 flex items-center justify-between">
+                    <span>Showcase</span><i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+                </a>
+                <a href="#location" class="mobile-nav-link text-gray-200 hover:text-neon-cyan py-1 flex items-center justify-between">
+                    <span>Location</span><i class="fa-solid fa-chevron-right text-xs text-gray-600"></i>
+                </a>
+                <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+                    <a href="https://www.instagram.com/zero.gravityzone?knvt=ODh4YXdidDdpODFz" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 rounded-lg bg-neon-purple/20 text-neon-cyan border border-neon-purple/30 font-semibold text-sm">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                        <span>DM @zero.gravityzone on Instagram</span>
+                    </a>
+                    <button onclick="toggleConfigModal()" class="flex items-center justify-center gap-2 py-3 rounded-lg bg-charcoal-card text-gray-200 border border-white/10 font-medium text-sm cursor-pointer">
+                        <i class="fa-solid fa-phone text-sm text-neon-purple"></i>
+                        <span>[+91 XXXXX XXXXX — Add Phone]</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Hero Section (#hero) -->
+    <section id="hero" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden cyber-grid pt-12 pb-20">
+
+        <!-- Ambient Radial Gradient Glows -->
+        <div class="absolute inset-0 bg-hero-glow pointer-events-none"></div>
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-neon-purple/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-neon-cyan/15 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+            <!-- Floating Location / Handle Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-neon-purple/30 mb-8 animate-float shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
+                <span class="font-grotesk text-xs tracking-wider uppercase text-gray-300 font-semibold">
+                    @zero.gravityzone • Next-Gen Gaming Lounge &amp; Esports Zone ⚡
+                </span>
+            </div>
+
+            <!-- Prominent Brand Headline -->
+            <div class="mb-4">
+                <p class="font-orbitron text-xs sm:text-sm tracking-[0.4em] uppercase text-neon-cyan font-bold mb-3">
+                    Exclusive Cosmic Gaming Lounge
+                </p>
+                <h1 class="font-orbitron text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-tight uppercase">
+                    DEFY GRAVITY. <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple via-pink-500 to-neon-cyan text-glow">
+                        OWN THE ARENA.
+                    </span> <br class="hidden sm:inline">
+                    LEVEL UP.
+                </h1>
+            </div>
+
+            <!-- Supporting Tagline -->
+            <p class="font-inter text-base sm:text-lg md:text-xl text-gray-300 max-w-3xl mx-auto font-light leading-relaxed mb-10">
+                Step into <span class="text-white font-medium">Zero Gravity Zone</span> — an immersive gaming sanctuary engineered for high-FPS battles, next-gen console showdowns, and unforgettable squad sessions.
+            </p>
+
+            <!-- Dual Primary Call to Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto mb-16">
+                <a href="#experience" class="w-full sm:w-auto px-8 py-4 rounded-xl font-grotesk text-sm uppercase tracking-wider font-bold text-white bg-gradient-to-r from-neon-purple to-neon-blue hover:from-neon-violet hover:to-neon-cyan shadow-[0_0_25px_rgba(168,85,247,0.4)] transition-all duration-300 flex items-center justify-center gap-2 group">
+                    <span>Explore The Experience</span>
+                    <i class="fa-solid fa-arrow-down text-xs group-hover:translate-y-1 transition-transform"></i>
+                </a>
+
+                <a href="https://www.instagram.com/zero.gravityzone?knvt=ODh4YXdidDdpODFz" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl font-grotesk text-sm uppercase tracking-wider font-bold text-gray-200 glass-panel hover:text-white hover:border-neon-cyan hover:shadow-[0_0_20px_rgba(6,182,212,0.25)] transition-all duration-300 flex items-center justify-center gap-2.5">
+                    <i class="fa-brands fa-instagram text-neon-cyan text-lg"></i>
+                    <span>DM on Instagram</span>
+                </a>
+            </div>
+
+            <!-- 4-Column [Module Preview] Grid -->
+            <div class="pt-8 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="p-3.5 rounded-lg bg-charcoal/40 border border-white/5 text-left">
+                    <span class="text-[10px] uppercase font-grotesk tracking-wider text-neon-purple font-semibold block mb-1">
+                        [Module Preview]
+                    </span>
+                    <span class="text-xs text-gray-200 font-medium block">Console Arena</span>
+                    <span class="text-[11px] text-gray-500">Next-Gen PS5 &amp; Co-Op Stations</span>
+                </div>
+                <div class="p-3.5 rounded-lg bg-charcoal/40 border border-white/5 text-left">
+                    <span class="text-[10px] uppercase font-grotesk tracking-wider text-neon-cyan font-semibold block mb-1">
+                        [Module Preview]
+                    </span>
+                    <span class="text-xs text-gray-200 font-medium block">PC Battle Hub</span>
+                    <span class="text-[11px] text-gray-500">High-FPS Esports Rigs</span>
+                </div>
+                <div class="p-3.5 rounded-lg bg-charcoal/40 border border-white/5 text-left">
+                    <span class="text-[10px] uppercase font-grotesk tracking-wider text-neon-magenta font-semibold block mb-1">
+                        [Module Preview]
+                    </span>
+                    <span class="text-xs text-gray-200 font-medium block">VR &amp; Sim Zone</span>
+                    <span class="text-[11px] text-gray-500">Immersive Racing &amp; VR Pods</span>
+                </div>
+                <div class="p-3.5 rounded-lg bg-charcoal/40 border border-white/5 text-left">
+                    <span class="text-[10px] uppercase font-grotesk tracking-wider text-neon-blue font-semibold block mb-1">
+                        [Module Preview]
+                    </span>
+                    <span class="text-xs text-gray-200 font-medium block">Squad Lounge</span>
+                    <span class="text-[11px] text-gray-500">VIP Seating &amp; Chill Vibes</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. The Experience (#experience - 12-column editorial split) -->
+    <section id="experience" class="py-28 relative bg-charcoal/40 border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+                <!-- Left 6 Columns -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-neon-purple/10 border border-neon-purple/30 text-neon-purple text-xs font-grotesk font-semibold tracking-wider uppercase">
+                        <i class="fa-solid fa-gamepad"></i> The Concept
+                    </div>
+
+                    <h2 class="font-orbitron text-3xl sm:text-5xl font-black text-white leading-tight uppercase">
+                        BEYOND <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple to-neon-cyan">
+                            ORDINARY GAMING.
+                        </span>
+                    </h2>
+
+                    <p class="text-gray-300 font-light text-base sm:text-lg leading-relaxed">
+                        Zero Gravity Zone is built as an anti-gravity escape from everyday routines — bridging the gap between laid-back squad hangouts and high-intensity competitive esports adrenaline.
+                    </p>
+
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Whether you are locking in ranked matches on high-refresh PCs, battling friends on next-gen consoles, or stepping inside immersive VR and sim rigs, Zero Gravity Zone delivers a weightless gaming atmosphere built for pure focus and fun.
+                    </p>
+
+                    <!-- Cyan-bordered Tailored Venue Customization Advisory Box -->
+                    <div class="p-5 rounded-xl border border-neon-cyan/30 bg-neon-cyan/5 relative overflow-hidden">
+                        <div class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-sliders text-neon-cyan text-lg mt-0.5"></i>
+                            <div>
+                                <h3 class="font-grotesk text-sm font-semibold text-white uppercase tracking-wider mb-1">
+                                    Tailored Venue Customization
+                                </h3>
+                                <p class="text-xs text-gray-400 leading-relaxed">
+                                    Exact street address, phone number, hardware tiers, game library titles, and hourly rates are kept editable to accurately showcase Zero Gravity Zone’s confirmed launch lineup.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap gap-4 text-xs font-grotesk font-medium text-gray-300">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-check text-neon-cyan"></i> Immersive Cosmic Atmosphere</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-check text-neon-cyan"></i> Designed for Squad Gatherings</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-check text-neon-cyan"></i> Custom Hardware Ready</span>
+                    </div>
+                </div>
+
+                <!-- Right 6 Columns -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 group shadow-[0_0_50px_rgba(139,92,246,0.15)]">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop"
+                             onerror="this.onerror=null;this.src='https://placehold.co/1200x800/11131B/A855F7?text=Zero+Gravity+Zone';"
+                             alt="Zero Gravity Zone Futuristic Gaming Lounge Concept"
+                             class="w-full h-[450px] object-cover object-center group-hover:scale-105 transition-transform duration-700 brightness-90">
+
+                        <!-- Dark Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-deep via-deep/40 to-transparent"></div>
+
+                        <!-- Glass Floating Bar in Image -->
+                        <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl glass-panel border border-white/10 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] font-grotesk text-neon-cyan uppercase font-bold tracking-widest block">Zero Gravity Vibe</span>
+                                <span class="text-sm font-semibold text-white">Atmospheric RGB &amp; Esports Staging</span>
+                            </div>
+                            <span class="px-3 py-1 rounded bg-neon-purple/20 border border-neon-purple/40 text-[10px] text-neon-purple font-mono shrink-0">
+                                @zero.gravityzone
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Ambient Glow Behind Box -->
+                    <div class="absolute -top-6 -right-6 w-48 h-48 bg-neon-cyan/20 rounded-full blur-[80px] -z-10"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Proposed Gaming Zones (#categories) -->
+    <section id="categories" class="py-28 relative cyber-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-neon-cyan/10 border border-neon-cyan/30 text-neon-cyan text-xs font-grotesk font-semibold tracking-wider uppercase mb-3">
+                    <i class="fa-solid fa-shapes"></i> Category Modules
+                </div>
+                <h2 class="font-orbitron text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">
+                    PROPOSED <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple to-neon-cyan">GAMING ZONES</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-4 font-light">
+                    Structured experience zones ready to be adapted to the final confirmed inventory of Zero Gravity Zone.
+                </p>
+            </div>
+
+            <!-- 4 Glass-Card Modules Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Proposal A: Console Arena -->
+                <div class="glass-card rounded-2xl overflow-hidden p-6 flex flex-col justify-between relative group">
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-neon-purple/10 border border-neon-purple/30 flex items-center justify-center text-neon-purple group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-playstation text-xl"></i>
+                            </div>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-400 border border-white/10 uppercase">
+                                Proposal A
+                            </span>
+                        </div>
+                        <h3 class="font-orbitron text-xl font-bold text-white mb-2">Console Arena</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-light mb-4">
+                            Dedicated next-gen setups for casual and competitive releases, sports showdowns, and fighting games on big-screen displays.
+                        </p>
+
+                        <div class="space-y-1.5 text-[11px] text-gray-300 border-t border-white/5 pt-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Platform:</span>
+                                <span class="font-mono text-neon-cyan text-right">[PS5 / Xbox Series X]</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Display:</span>
+                                <span class="font-mono text-gray-300 text-right">[4K 120Hz Low-Latency]</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Seating:</span>
+                                <span class="font-mono text-gray-300 text-right">[Plush Squad Couches]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-white/10">
+                        <span class="text-[10px] text-neon-purple block font-grotesk font-semibold uppercase tracking-wider">
+                            * Specs &amp; rates to be confirmed by owner
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Proposal B: PC Battle Stations -->
+                <div class="glass-card rounded-2xl overflow-hidden p-6 flex flex-col justify-between relative group">
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-desktop text-lg"></i>
+                            </div>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-400 border border-white/10 uppercase">
+                                Proposal B
+                            </span>
+                        </div>
+                        <h3 class="font-orbitron text-xl font-bold text-white mb-2">PC Battle Stations</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-light mb-4">
+                            High-frame-rate PC battlestations geared for tactical FPS titles, battle royales, and responsive keyboard-and-mouse dominance.
+                        </p>
+
+                        <div class="space-y-1.5 text-[11px] text-gray-300 border-t border-white/5 pt-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Refresh Rate:</span>
+                                <span class="font-mono text-neon-cyan text-right">[165Hz - 240Hz Panels]</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Peripherals:</span>
+                                <span class="font-mono text-gray-300 text-right">[Pro Mechanical Gear]</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Network:</span>
+                                <span class="font-mono text-gray-300 text-right">[Zero-Lag Fiber Line]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-white/10">
+                        <span class="text-[10px] text-neon-cyan block font-grotesk font-semibold uppercase tracking-wider">
+                            * Specs &amp; rates to be confirmed by owner
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Proposal C: VR & Sim Experience -->
+                <div class="glass-card rounded-2xl overflow-hidden p-6 flex flex-col justify-between relative group">
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-neon-magenta/10 border border-neon-magenta/30 flex items-center justify-center text-neon-magenta group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-vr-cardboard text-lg"></i>
+                            </div>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-400 border border-white/10 uppercase">
+                                Proposal C
+                            </span>
+                        </div>
+                        <h3 class="font-orbitron text-xl font-bold text-white mb-2">VR &amp; Sim Experience</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-light mb-4">
+                            Next-level immersion combining virtual reality worlds and realistic racing wheel cockpits for pure anti-gravity thrills.
+                        </p>
+
+                        <div class="space-y-1.5 text-[11px] text-gray-300 border-t border-white/5 pt-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Setup:</span>
+                                <span class="font-mono text-neon-magenta text-right">[VR / Racing Wheel Rig]</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Immersion:</span>
+                                <span class="font-mono text-gray-300 text-right">[360° &amp; Force Feedback]</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Play Style:</span>
+                                <span class="font-mono text-gray-300 text-right">[Solo &amp; Party Challenges]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-white/10">
+                        <span class="text-[10px] text-neon-magenta block font-grotesk font-semibold uppercase tracking-wider">
+                            * Specs &amp; rates to be confirmed by owner
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Proposal D: Competitive Play -->
+                <div class="glass-card rounded-2xl overflow-hidden p-6 flex flex-col justify-between relative group">
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-neon-blue/10 border border-neon-blue/30 flex items-center justify-center text-neon-blue group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-trophy text-lg"></i>
+                            </div>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-400 border border-white/10 uppercase">
+                                Proposal D
+                            </span>
+                        </div>
+                        <h3 class="font-orbitron text-xl font-bold text-white mb-2">Competitive Play</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-light mb-4">
+                            Organized community scrims, weekend knockout brackets, and squad leaderboards across flagship esports titles.
+                        </p>
+
+                        <div class="space-y-1.5 text-[11px] text-gray-300 border-t border-white/5 pt-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Events:</span>
+                                <span class="font-mono text-neon-blue text-right">[Weekend Brackets &amp; Scrims]</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Format:</span>
+                                <span class="font-mono text-gray-300 text-right">[1v1 &amp; 5v5 Squad Battles]</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Titles:</span>
+                                <span class="font-mono text-gray-300 text-right">[Valorant, FIFA, Tekken, GTA V]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-white/10">
+                        <span class="text-[10px] text-neon-blue block font-grotesk font-semibold uppercase tracking-wider">
+                            * Specs &amp; rates to be confirmed by owner
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Centered Button Calling toggleConfigModal() -->
+            <div class="mt-12 text-center">
+                <button onclick="toggleConfigModal()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-charcoal border border-neon-purple/40 text-xs font-grotesk tracking-widest uppercase font-bold text-gray-200 hover:text-white hover:border-neon-cyan hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all cursor-pointer">
+                    <i class="fa-solid fa-gear text-neon-cyan"></i>
+                    <span>Preview How Custom Hardware Specs Will Display</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. Why Visit / Core Highlights (#highlights) -->
+    <section id="highlights" class="py-28 relative bg-charcoal/30 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-neon-purple/10 border border-neon-purple/30 text-neon-purple text-xs font-grotesk font-semibold tracking-wider uppercase mb-3">
+                    <i class="fa-solid fa-star"></i> The Zero Gravity Advantage
+                </div>
+                <h2 class="font-orbitron text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">
+                    WHY VISIT <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple to-neon-cyan">ZERO GRAVITY ZONE</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-4 font-light">
+                    Every element is calibrated to elevate your entertainment session into another dimension.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Highlight 1: Zero-Lag Performance -->
+                <div class="p-8 rounded-2xl glass-panel relative overflow-hidden group hover:border-neon-purple/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-neon-purple/10 border border-neon-purple/30 flex items-center justify-center text-neon-purple mb-6 text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="font-orbitron text-lg font-bold text-white mb-2">Zero-Lag Performance</h3>
+                    <p class="text-gray-400 text-xs sm:text-sm font-light leading-relaxed">
+                        A focused atmosphere with high-refresh displays, ultra-low latency hardware, and equipment built for hours of comfort.
+                    </p>
+                </div>
+
+                <!-- Highlight 2: Time With Your Squad -->
+                <div class="p-8 rounded-2xl glass-panel relative overflow-hidden group hover:border-neon-cyan/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan mb-6 text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3 class="font-orbitron text-lg font-bold text-white mb-2">Time With Your Squad</h3>
+                    <p class="text-gray-400 text-xs sm:text-sm font-light leading-relaxed">
+                        The ultimate destination to team up, celebrate victories, blow off steam after classes, and build memories with your crew.
+                    </p>
+                </div>
+
+                <!-- Highlight 3: Anti-Gravity Immersion -->
+                <div class="p-8 rounded-2xl glass-panel relative overflow-hidden group hover:border-neon-magenta/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-neon-magenta/10 border border-neon-magenta/30 flex items-center justify-center text-neon-magenta mb-6 text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-orbitron text-lg font-bold text-white mb-2">Anti-Gravity Immersion</h3>
+                    <p class="text-gray-400 text-xs sm:text-sm font-light leading-relaxed">
+                        Curated cosmic neon lighting, spatial audio, and pure high-energy entertainment in a sleek, upscale environment.
+                    </p>
+                </div>
+
+                <!-- Highlight 4: Competitive Spirit -->
+                <div class="p-8 rounded-2xl glass-panel relative overflow-hidden group hover:border-neon-blue/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-neon-blue/10 border border-neon-blue/30 flex items-center justify-center text-neon-blue mb-6 text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-orbitron text-lg font-bold text-white mb-2">Competitive Spirit</h3>
+                    <p class="text-gray-400 text-xs sm:text-sm font-light leading-relaxed">
+                        Challenge your skills against top local players, climb community ranks, and experience organized tournament play.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. Curated Gallery Showcase (#gallery) -->
+    <section id="gallery" class="py-28 relative cyber-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-neon-cyan/10 border border-neon-cyan/30 text-neon-cyan text-xs font-grotesk font-semibold tracking-wider uppercase mb-3">
+                        <i class="fa-solid fa-camera"></i> Visual Inspiration
+                    </div>
+                    <h2 class="font-orbitron text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">
+                        THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple to-neon-cyan">VIBE SHOWCASE</span>
+                    </h2>
+                </div>
+                <div class="text-left md:text-right">
+                    <span class="inline-block px-3 py-1.5 rounded-lg bg-charcoal border border-white/10 text-[11px] text-gray-400 font-mono">
+                        <i class="fa-solid fa-circle-info text-neon-purple mr-1.5"></i> Concept imagery • Venue photos will be shot at launch
+                    </span>
+                </div>
+            </div>
+
+            <!-- 6-Card Dynamic Image Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Gallery Item 1 -->
+                <div class="relative rounded-2xl overflow-hidden group h-72 border border-white/10 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop', 'Competitive Esports Station Concept')">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/141722/A855F7?text=Esports+Station+Setup';"
+                         alt="Gaming Setup Showcase"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+                    <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center">
+                        <span class="text-xs font-grotesk font-semibold text-white">Esports Station Setup</span>
+                        <i class="fa-solid fa-expand text-neon-cyan text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="relative rounded-2xl overflow-hidden group h-72 border border-white/10 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1600861194942-f883de0dfe96?q=80&w=1200&auto=format&fit=crop', 'Neon Battle Arena Ambience')">
+                    <img src="https://images.unsplash.com/photo-1600861194942-f883de0dfe96?q=80&w=800&auto=format&fit=crop"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/141722/06B6D4?text=Ambient+Battle+Area';"
+                         alt="Cyber Ambient Gaming Area"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+                    <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center">
+                        <span class="text-xs font-grotesk font-semibold text-white">Ambient RGB Battle Area</span>
+                        <i class="fa-solid fa-expand text-neon-cyan text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="relative rounded-2xl overflow-hidden group h-72 border border-white/10 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&auto=format&fit=crop', 'Console Controller Hub Concept')">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/141722/EC4899?text=Controller+Hub';"
+                         alt="Console Controllers"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+                    <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center">
+                        <span class="text-xs font-grotesk font-semibold text-white">Controller &amp; Squad Hub</span>
+                        <i class="fa-solid fa-expand text-neon-cyan text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="relative rounded-2xl overflow-hidden group h-72 border border-white/10 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=1200&auto=format&fit=crop', 'Competitive Focus & Gear')">
+                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=800&auto=format&fit=crop"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/141722/3B82F6?text=Tournament+Focus';"
+                         alt="Gaming Arena"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+                    <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center">
+                        <span class="text-xs font-grotesk font-semibold text-white">Tournament Grade Focus</span>
+                        <i class="fa-solid fa-expand text-neon-cyan text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="relative rounded-2xl overflow-hidden group h-72 border border-white/10 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=1200&auto=format&fit=crop', 'Custom Battlestations')">
+                    <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=800&auto=format&fit=crop"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/141722/A855F7?text=High-FPS+Rigs';"
+                         alt="PC Setup"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+                    <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center">
+                        <span class="text-xs font-grotesk font-semibold text-white">Custom High-FPS Rigs</span>
+                        <i class="fa-solid fa-expand text-neon-cyan text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="relative rounded-2xl overflow-hidden group h-72 border border-white/10 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=1200&auto=format&fit=crop', 'Social Break Lounge')">
+                    <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=800&auto=format&fit=crop"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/141722/06B6D4?text=Squad+Break+Area';"
+                         alt="Social Gaming Area"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+                    <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center">
+                        <span class="text-xs font-grotesk font-semibold text-white">Squad Break Area</span>
+                        <i class="fa-solid fa-expand text-neon-cyan text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Location & Contact Hub (#location - 12-column split) -->
+    <section id="location" class="py-28 relative bg-charcoal/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-neon-purple/10 border border-neon-purple/30 text-neon-purple text-xs font-grotesk font-semibold tracking-wider uppercase mb-3">
+                    <i class="fa-solid fa-map-pin"></i> Visit &amp; Inquire
+                </div>
+                <h2 class="font-orbitron text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">
+                    LOCATE <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple to-neon-cyan">THE ZONE</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-4 font-light">
+                    Connect with Zero Gravity Zone on Instagram or update your venue pin and contact line for launch.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+
+                <!-- Left 5-Column Glass-Panel Card -->
+                <div class="lg:col-span-5 glass-panel p-8 sm:p-10 rounded-2xl flex flex-col justify-between border border-white/10">
+
+                    <div class="space-y-8">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-2 flex-wrap">
+                                <span class="font-orbitron font-black text-xl sm:text-2xl text-white">ZERO GRAVITY ZONE</span>
+                            </div>
+                            <p class="text-xs font-grotesk text-neon-purple uppercase tracking-widest font-semibold">
+                                Gaming Lounge &amp; Esports Arena
+                            </p>
+                        </div>
+
+                        <!-- Address Row -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-neon-purple/10 border border-neon-purple/30 flex items-center justify-center text-neon-purple shrink-0 mt-1">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-400 font-grotesk uppercase tracking-wider block mb-1">Address</span>
+                                <p class="text-sm sm:text-base text-gray-200 font-mono leading-relaxed">
+                                    [Your Exact SCO / Street Address, City — Ready to Update]
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Direct Booking & Social Row -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan shrink-0 mt-1">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-400 font-grotesk uppercase tracking-wider block mb-1">Direct Booking &amp; Social</span>
+                                <a href="https://www.instagram.com/zero.gravityzone?knvt=ODh4YXdidDdpODFz" target="_blank" rel="noopener noreferrer" class="text-base sm:text-lg font-mono font-bold text-white hover:text-neon-cyan transition-colors block">
+                                    @zero.gravityzone
+                                </a>
+                                <span class="text-xs font-mono text-gray-400 block mt-1">[+91 XXXXX XXXXX — Add Phone]</span>
+                            </div>
+                        </div>
+
+                        <!-- Verified Handle Tag -->
+                        <div class="p-4 rounded-xl bg-deep/60 border border-white/5">
+                            <span class="text-[11px] font-mono text-gray-400 flex items-center gap-2">
+                                <i class="fa-solid fa-compass text-neon-cyan"></i>
+                                Instagram: instagram.com/zero.gravityzone
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Dual Action Buttons -->
+                    <div class="pt-8 mt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+                        <a href="https://www.instagram.com/zero.gravityzone?knvt=ODh4YXdidDdpODFz" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-neon-purple to-neon-blue hover:from-neon-violet hover:to-neon-cyan text-white text-xs font-grotesk uppercase font-bold tracking-wider flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>DM on Instagram</span>
+                        </a>
+
+                        <button onclick="toggleConfigModal()" class="flex-1 py-3 px-4 rounded-xl bg-charcoal border border-white/10 hover:border-neon-cyan text-gray-200 hover:text-white text-xs font-grotesk uppercase font-bold tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer">
+                            <i class="fa-solid fa-sliders text-neon-cyan text-xs"></i>
+                            <span>Edit Location &amp; Phone</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Right 7-Column Glass-Panel Card -->
+                <div class="lg:col-span-7 glass-panel p-4 rounded-2xl border border-white/10 flex flex-col justify-between">
+
+                    <div class="w-full h-80 sm:h-96 rounded-xl overflow-hidden relative border border-white/5 bg-charcoal-card">
+                        <!-- Embedded Responsive Google Maps Frame -->
+                        <iframe
+                            title="Zero Gravity Zone Google Maps Preview"
+                            src="https://maps.google.com/maps?q=India&t=&z=5&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-full border-0 filter grayscale invert contrast-125 opacity-80 hover:filter-none hover:opacity-100 transition-all duration-500"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+
+                        <!-- Map Overlay Badge -->
+                        <div class="absolute top-3 left-3 px-3 py-1.5 rounded-lg bg-deep/90 backdrop-blur-md border border-white/10 text-[11px] font-grotesk text-gray-200">
+                            <i class="fa-solid fa-location-crosshairs text-neon-cyan mr-1.5"></i> Zero Gravity Zone • Pin Ready
+                        </div>
+                    </div>
+
+                    <!-- Open Instagram Profile CTA Bar -->
+                    <div class="mt-4 pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
+                        <span class="text-xs text-gray-400 font-light">
+                            Connect directly with Zero Gravity Zone for directions &amp; slot availability
+                        </span>
+
+                        <a href="https://www.instagram.com/zero.gravityzone?knvt=ODh4YXdidDdpODFz"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-neon-purple to-neon-blue hover:from-neon-violet hover:to-neon-cyan text-white text-xs font-grotesk uppercase tracking-wider font-bold shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>Open Instagram Profile</span>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 9. Final High-Impact Conversion Banner -->
+    <section class="py-24 relative overflow-hidden cyber-grid border-t border-white/10">
+        <!-- Glow accents -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-64 bg-neon-purple/20 blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <span class="inline-block font-orbitron text-xs sm:text-sm uppercase tracking-[0.3em] text-neon-cyan font-bold mb-4">
+                Defy Gravity • Own The Arena
+            </span>
+            <h2 class="font-orbitron text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight uppercase mb-6 leading-tight">
+                READY TO ENTER <br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple via-pink-500 to-neon-cyan text-glow">
+                    ZERO GRAVITY?
+                </span>
+            </h2>
+            <p class="text-gray-300 max-w-xl mx-auto text-sm sm:text-base font-light mb-10 leading-relaxed">
+                Connect directly with <span class="text-white font-medium">@zero.gravityzone</span> on Instagram for session inquiries, squad bookings, or upcoming tournament announcements.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+                <a href="https://www.instagram.com/zero.gravityzone?knvt=ODh4YXdidDdpODFz" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-10 py-4 rounded-xl font-grotesk text-sm uppercase tracking-widest font-bold text-white bg-gradient-to-r from-neon-purple to-neon-cyan hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] transition-all duration-300 flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                    <span>DM Zero Gravity Zone</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Footer -->
+    <footer class="bg-charcoal border-t border-white/5 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/5">
+
+                <!-- Brand Summary -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-charcoal-card border border-neon-purple/40 flex items-center justify-center text-neon-purple font-orbitron font-extrabold text-sm">
+                            ZG
+                        </div>
+                        <span class="font-orbitron font-black text-lg sm:text-xl tracking-wider text-white">ZERO GRAVITY <span class="text-neon-cyan text-xs font-mono">ZONE</span></span>
+                    </div>
+                    <p class="text-gray-400 text-xs sm:text-sm font-light max-w-sm leading-relaxed">
+                        Next-gen gaming lounge &amp; esports arena designed for high-FPS PC gaming, next-gen consoles, VR &amp; sim racing, and squad hangouts.
+                    </p>
+                    <div class="pt-2 text-xs text-neon-purple font-mono">
+                        @zero.gravityzone • Futuristic Gaming Lounge
+                    </div>
+                </div>
+
+                <!-- Navigation Quick Links -->
+                <div class="md:col-span-3 space-y-3">
+                    <span class="font-grotesk text-xs uppercase tracking-widest text-white font-bold block mb-4">Quick Links</span>
+                    <ul class="space-y-2.5 text-xs text-gray-400 font-grotesk">
+                        <li><a href="#hero" class="hover:text-neon-cyan transition-colors">Home Page</a></li>
+                        <li><a href="#experience" class="hover:text-neon-cyan transition-colors">The Experience</a></li>
+                        <li><a href="#categories" class="hover:text-neon-cyan transition-colors">Gaming Zones</a></li>
+                        <li><a href="#highlights" class="hover:text-neon-cyan transition-colors">Why Zero Gravity</a></li>
+                        <li><a href="#gallery" class="hover:text-neon-cyan transition-colors">Visual Showcase</a></li>
+                        <li><a href="#location" class="hover:text-neon-cyan transition-colors">Location &amp; Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Social Info -->
+                <div class="md:col-span-4 space-y-3">
+                    <span class="font-grotesk text-xs uppercase tracking-widest text-white font-bold block mb-4">Contact &amp; Social Info</span>
+                    <div class="space-y-2.5 text-xs text-gray-400">
+                        <p class="flex items-center gap-2">
+                            <i class="fa-brands fa-instagram text-neon-cyan"></i>
+                            <a href="https://www.instagram.com/zero.gravityzone?knvt=ODh4YXdidDdpODFz" target="_blank" rel="noopener noreferrer" class="text-white hover:text-neon-cyan font-mono">@zero.gravityzone</a>
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-neon-purple"></i>
+                            <span class="font-mono text-gray-300">[+91 XXXXX XXXXX — Add Phone]</span>
+                        </p>
+                        <p class="flex items-start gap-2 pt-1">
+                            <i class="fa-solid fa-map-location-dot text-neon-cyan mt-0.5"></i>
+                            <span>[Your Exact SCO / Street Address, City — Ready to Update]</span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Subfooter -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>© 2026 Zero Gravity Zone. All rights reserved. • Client Presentation Demo</p>
+                <div class="flex items-center gap-4 text-[11px] font-mono">
+                    <a href="https://www.instagram.com/zero.gravityzone?knvt=ODh4YXdidDdpODFz" target="_blank" rel="noopener noreferrer" class="text-neon-purple/80 hover:text-neon-cyan">@zero.gravityzone</a>
+                    <span>•</span>
+                    <button onclick="toggleConfigModal()" class="hover:text-neon-cyan cursor-pointer">Customize Specs</button>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 11A. Interactive Client Spec Customizer Modal (#config-modal) -->
+    <div id="config-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="toggleConfigModal()">
+        <div class="glass-panel max-w-lg w-full rounded-2xl p-6 sm:p-8 border border-neon-cyan/40 relative shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="toggleConfigModal()" aria-label="Close Customizer Modal" class="absolute top-4 right-4 text-gray-400 hover:text-white p-2 cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+                <div>
+                    <h3 class="font-orbitron font-bold text-white text-base">Client Customizer Note</h3>
+                    <p class="text-xs text-neon-purple font-grotesk font-semibold uppercase">Zero Gravity Zone Presentation</p>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
+                All modules above contain marked placeholders (e.g. <span class="font-mono text-neon-cyan text-xs">[PS5 / Xbox Series X]</span>, <span class="font-mono text-neon-cyan text-xs">[165Hz - 240Hz Panels]</span>, <span class="font-mono text-neon-purple text-xs">[Your Exact SCO / Street Address]</span>, and <span class="font-mono text-neon-purple text-xs">[+91 XXXXX XXXXX]</span>).
+            </p>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-6">
+                During your review with the <strong class="text-white">Zero Gravity Zone (@zero.gravityzone)</strong> team, replace these bracketed tags with the owner's verified address, direct phone/WhatsApp number, console &amp; PC hardware specs, game library, and hourly pricing bundles!
+            </p>
+
+            <div class="p-3 rounded-lg bg-charcoal border border-white/10 text-xs font-mono text-gray-400 mb-6">
+                instagram.com/zero.gravityzone • Futuristic Gaming Lounge &amp; Esports Arena
+            </div>
+
+            <button onclick="toggleConfigModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-neon-purple to-neon-cyan text-white font-grotesk text-xs uppercase tracking-widest font-bold cursor-pointer">
+                Understood &amp; Close
+            </button>
+        </div>
+    </div>
+
+    <!-- 11B. Lightbox Modal for Gallery (#lightbox-modal) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-lg flex items-center justify-center p-4" onclick="closeLightbox()">
+        <button aria-label="Close Lightbox" class="absolute top-6 right-6 text-white text-2xl hover:text-neon-cyan transition-colors cursor-pointer" onclick="closeLightbox()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl max-h-[85vh] flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Gallery Preview" class="max-w-full max-h-[75vh] object-contain rounded-xl border border-white/10 shadow-2xl mb-3">
+            <p id="lightbox-caption" class="text-sm font-grotesk text-gray-300 text-center"></p>
+        </div>
+    </div>
+
+    <!-- Vanilla JavaScript for Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu on clicking any navigation link
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Header Background Transition on Scroll
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                header.classList.add('bg-deep/95', 'shadow-[0_10px_30px_rgba(0,0,0,0.8)]', 'border-white/10');
+                header.classList.remove('bg-deep/80', 'border-white/5');
+            } else {
+                header.classList.remove('bg-deep/95', 'shadow-[0_10px_30px_rgba(0,0,0,0.8)]', 'border-white/10');
+                header.classList.add('bg-deep/80', 'border-white/5');
+            }
+        });
+
+        // Config Customizer Modal Toggle
+        function toggleConfigModal() {
+            const modal = document.getElementById('config-modal');
+            if (modal) {
+                modal.classList.toggle('hidden');
+            }
+        }
+
+        // Gallery Lightbox Controls
+        function openLightbox(src, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const cap = document.getElementById('lightbox-caption');
+            if (modal && img && cap) {
+                img.src = src;
+                cap.textContent = caption;
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                const configModal = document.getElementById('config-modal');
+                if (configModal && !configModal.classList.contains('hidden')) {
+                    configModal.classList.add('hidden');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
